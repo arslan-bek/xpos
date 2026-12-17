@@ -66,7 +66,10 @@ func (tn *TcpTunnel) Init(ctx context.Context) error {
 		return fmt.Errorf("listen %s: %w", addr, err)
 	}
 	tn.pubLn = pubLn
-	host, _, _ := net.SplitHostPort(tn.hostname)
+	host, _, err := net.SplitHostPort(tn.hostname)
+	if err != nil {
+		host = tn.hostname
+	}
 	tn.publicAddr = net.JoinHostPort(host, fmt.Sprintf("%d", pubLn.Addr().(*net.TCPAddr).Port))
 	return nil
 }
